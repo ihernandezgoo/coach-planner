@@ -1,10 +1,10 @@
 "use client";
 
+import { HouseIcon, PlusIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import type { Locale } from "@/lib/i18n/config";
-import { HomeIcon, PlusIcon } from "./icons";
 
 type Labels = { dashboard: string; newTeam: string };
 type NavProps = { lang: Locale; labels: Labels };
@@ -12,7 +12,7 @@ type ViewProps = NavProps & { pathname: string };
 
 function items(lang: Locale, labels: Labels, pathname: string) {
   return [
-    { href: `/${lang}`, label: labels.dashboard, Icon: HomeIcon },
+    { href: `/${lang}`, label: labels.dashboard, Icon: HouseIcon },
     { href: `/${lang}/equipos/nuevo`, label: labels.newTeam, Icon: PlusIcon },
   ].map((item) => ({ ...item, active: pathname === item.href }));
 }
@@ -44,7 +44,7 @@ function SidebarNavView({ lang, labels, pathname }: ViewProps) {
             active ? "bg-accent-soft text-accent" : "text-muted hover:bg-surface-2 hover:text-fg"
           }`}
         >
-          <Icon />
+          <Icon size={20} />
           {label}
         </Link>
       ))}
@@ -65,7 +65,7 @@ function BottomNavView({ lang, labels, pathname }: ViewProps) {
               active ? "text-accent" : "text-muted"
             }`}
           >
-            <Icon />
+            <Icon size={20} />
             {label}
           </Link>
         ))}

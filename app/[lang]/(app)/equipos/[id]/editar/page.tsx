@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowLeftIcon } from "@/components/icons";
+import { ArrowLeftIcon } from "lucide-react";
 import { getEquipo } from "@/lib/data";
 import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -28,7 +28,7 @@ async function EditTeam({ params }: { params: Promise<{ lang: string; id: string
         href={`/${lang}/equipos/${id}`}
         className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg"
       >
-        <ArrowLeftIcon width={16} height={16} />
+        <ArrowLeftIcon size={16} />
         {dict.team.back}
       </Link>
       {equipo ? (

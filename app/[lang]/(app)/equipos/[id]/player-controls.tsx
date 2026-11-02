@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { CloseIcon, UploadIcon } from "@/components/icons";
+import { XIcon, UploadIcon } from "lucide-react";
 import { addJugador, importJugadores, type FormState } from "@/lib/actions";
 import { format, type Locale } from "@/lib/i18n/config";
 import { parseListaJugadores } from "@/lib/import-jugadores";
@@ -70,7 +70,7 @@ export function ImportPlayersDialog({ lang, equipoId, dict }: { lang: Locale; eq
   return (
     <>
       <button type="button" onClick={() => dialogRef.current?.showModal()} className="btn-ghost py-2">
-        <UploadIcon width={16} height={16} />
+        <UploadIcon size={16} />
         {dict.importTitle}
       </button>
 
@@ -105,7 +105,7 @@ export function ImportPlayersDialog({ lang, equipoId, dict }: { lang: Locale; eq
               aria-label={dict.close}
               className="grid size-9 shrink-0 place-items-center rounded-lg text-muted transition hover:bg-surface-2 hover:text-fg"
             >
-              <CloseIcon />
+              <XIcon size={20}  />
             </button>
           </div>
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeftIcon, BellIcon, ClockIcon, TrashIcon } from "@/components/icons";
+import { ArrowLeftIcon, BellIcon, ClockIcon, Trash2Icon } from "lucide-react";
 import { deleteAsistencia } from "@/lib/actions";
 import { getAsistencias, getEquipo } from "@/lib/data";
 import { diaSemana, isISODate } from "@/lib/fechas";
@@ -37,7 +37,7 @@ async function Attendance({ params }: { params: Promise<{ lang: string; id: stri
   const calendario = `/${lang}/equipos/${id}/entrenamientos?mes=${fecha.slice(0, 7)}`;
   const back = (
     <Link href={calendario} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
-      <ArrowLeftIcon width={16} height={16} />
+      <ArrowLeftIcon size={16} />
       {dict.training.backToCalendar}
     </Link>
   );
@@ -69,7 +69,7 @@ async function Attendance({ params }: { params: Promise<{ lang: string; id: stri
           <div className="mt-2 flex flex-wrap gap-2 text-sm">
             {horario && formatRango(horario) && (
               <span className="inline-flex items-center gap-1.5 rounded-lg bg-surface-2 px-2.5 py-1 tabular-nums">
-                <ClockIcon width={14} height={14} />
+                <ClockIcon size={14} />
                 {formatRango(horario)}
               </span>
             )}
@@ -78,7 +78,7 @@ async function Attendance({ params }: { params: Promise<{ lang: string; id: stri
                 key={r.key}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500/12 px-2.5 py-1 text-sky-700 dark:text-sky-300"
               >
-                <BellIcon width={14} height={14} />
+                <BellIcon size={14} />
                 {r.hora} · {dict.reminders[r.key]}
               </span>
             ))}
@@ -94,7 +94,7 @@ async function Attendance({ params }: { params: Promise<{ lang: string; id: stri
               label={dict.training.clear}
               className="btn-ghost px-3 text-red-600 dark:text-red-400"
             >
-              <TrashIcon width={16} height={16} />
+              <Trash2Icon size={16} />
             </ConfirmDeleteButton>
           </form>
         )}

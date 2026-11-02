@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowLeftIcon, BellIcon, ChevronLeftIcon, ChevronRightIcon, ClockIcon } from "@/components/icons";
+import {
+  ArrowLeftIcon,
+  BellIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CircleCheckIcon,
+  ClockIcon,
+} from "lucide-react";
 import { exportarAsistencia } from "@/lib/asistencia";
 import { getAsistencias, getEquipo } from "@/lib/data";
 import { diaSemana, diasDelMes, hoyISO, mesISO, parseMes } from "@/lib/fechas";
@@ -46,7 +53,7 @@ async function Trainings({
   const base = `/${lang}/equipos/${id}`;
   const back = (
     <Link href={base} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
-      <ArrowLeftIcon width={16} height={16} />
+      <ArrowLeftIcon size={16} />
       {dict.team.back}
     </Link>
   );
@@ -122,7 +129,7 @@ async function Trainings({
               title={dict.training.prevMonth}
               className="grid size-9 place-items-center rounded-lg text-muted transition hover:bg-surface-2 hover:text-fg"
             >
-              <ChevronLeftIcon />
+              <ChevronLeftIcon size={20}  />
             </Link>
             <Link
               href={`${base}/entrenamientos`}
@@ -136,7 +143,7 @@ async function Trainings({
               title={dict.training.nextMonth}
               className="grid size-9 place-items-center rounded-lg text-muted transition hover:bg-surface-2 hover:text-fg"
             >
-              <ChevronRightIcon />
+              <ChevronRightIcon size={20}  />
             </Link>
           </div>
         </div>
@@ -170,8 +177,9 @@ async function Trainings({
                       <span className="text-muted tabular-nums">{formatRango(sesion.horario)}</span>
                     )}
                     {sesion.revisado ? (
-                      <span className="font-semibold text-emerald-700 tabular-nums dark:text-emerald-300">
-                        ✅ {sesion.presentes}/{sesion.total}
+                      <span className="flex items-center gap-1 font-semibold text-emerald-700 tabular-nums dark:text-emerald-300">
+                        <CircleCheckIcon size={12} className="shrink-0" />
+                        {sesion.presentes}/{sesion.total}
                       </span>
                     ) : pendiente ? (
                       <span className="font-medium text-amber-700 dark:text-amber-300">{dict.training.pending}</span>
@@ -192,7 +200,7 @@ async function Trainings({
                     title={`${r.hora} · ${dict.reminders[r.key]}`}
                     className="mt-auto flex w-full items-center gap-1 rounded-md bg-sky-500/12 px-1 py-0.5 text-[10px] font-medium text-sky-700 dark:text-sky-300"
                   >
-                    <BellIcon width={11} height={11} className="shrink-0" />
+                    <BellIcon size={11} className="shrink-0" />
                     <span className="hidden truncate md:inline">
                       {r.hora} {dict.reminders[r.key]}
                     </span>
@@ -232,7 +240,7 @@ async function Trainings({
                 return (
                   <li key={`${item.fecha}-aviso`} className="flex items-center gap-3 py-3 text-sm">
                     <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-sky-500/12 text-sky-700 dark:text-sky-300">
-                      <BellIcon width={16} height={16} />
+                      <BellIcon size={16} />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium">{item.aviso}</span>
@@ -251,7 +259,7 @@ async function Trainings({
                     className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-3 text-sm transition hover:bg-surface-2"
                   >
                     <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
-                      <ClockIcon width={16} height={16} />
+                      <ClockIcon size={16} />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium">{fechaTexto}</span>
@@ -260,15 +268,16 @@ async function Trainings({
                       )}
                     </span>
                     {s.revisado ? (
-                      <span className="rounded-full bg-emerald-500/12 px-2.5 py-1 text-xs font-semibold text-emerald-700 tabular-nums dark:text-emerald-300">
-                        ✅ {s.presentes}/{s.total}
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2.5 py-1 text-xs font-semibold text-emerald-700 tabular-nums dark:text-emerald-300">
+                        <CircleCheckIcon size={14} />
+                        {s.presentes}/{s.total}
                       </span>
                     ) : item.fecha <= hoy ? (
                       <span className="rounded-full bg-amber-500/12 px-2.5 py-1 text-xs font-medium text-amber-800 dark:text-amber-300">
                         {dict.training.pending}
                       </span>
                     ) : null}
-                    <ChevronRightIcon width={16} height={16} className="text-muted" />
+                    <ChevronRightIcon size={16} className="text-muted" />
                   </Link>
                 </li>
               );

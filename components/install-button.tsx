@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import { CloseIcon, DownloadIcon, ShareIcon } from "./icons";
+import { XIcon, DownloadIcon, ShareIcon } from "lucide-react";
 
 // Evento que Chrome/Edge/Android lanzan cuando la app se puede instalar (no estándar, sin tipos en TS)
 type InstallPromptEvent = Event & { prompt: () => Promise<void> };
@@ -67,7 +67,7 @@ export function InstallButton({ dict, variant }: { dict: Dictionary["install"]; 
     <>
       {variant === "full" ? (
         <button type="button" onClick={install} className="btn-ghost w-full">
-          <DownloadIcon width={16} height={16} />
+          <DownloadIcon size={16} />
           {dict.button}
         </button>
       ) : (
@@ -78,7 +78,7 @@ export function InstallButton({ dict, variant }: { dict: Dictionary["install"]; 
           title={dict.button}
           className="grid size-10 place-items-center rounded-xl border border-line bg-surface text-muted transition hover:bg-surface-2 hover:text-fg"
         >
-          <DownloadIcon />
+          <DownloadIcon size={20}  />
         </button>
       )}
 
@@ -99,7 +99,7 @@ export function InstallButton({ dict, variant }: { dict: Dictionary["install"]; 
               aria-label={dict.close}
               className="grid size-9 shrink-0 place-items-center rounded-lg text-muted transition hover:bg-surface-2 hover:text-fg"
             >
-              <CloseIcon />
+              <XIcon size={20}  />
             </button>
           </div>
           <ol className="space-y-4 p-5 text-sm">
@@ -110,7 +110,7 @@ export function InstallButton({ dict, variant }: { dict: Dictionary["install"]; 
                 </span>
                 <span className="pt-1">
                   {paso}
-                  {i === 0 && <ShareIcon width={16} height={16} className="ml-1.5 inline text-sky-500" />}
+                  {i === 0 && <ShareIcon size={16} className="ml-1.5 inline text-sky-500" />}
                 </span>
               </li>
             ))}

@@ -2,15 +2,15 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import {
   BellIcon,
-  CalendarIcon,
-  ChartIcon,
+  CalendarDaysIcon,
+  ChartColumnIcon,
   ChevronRightIcon,
   ClockIcon,
-  PinIcon,
+  MapPinIcon,
   PlusIcon,
   ShieldIcon,
   UsersIcon,
-} from "@/components/icons";
+} from "lucide-react";
 import { ESTADO_STYLES } from "@/components/status";
 import { getEquipos, getEstadosPeriodo } from "@/lib/data";
 import { diaSemana, diasDelMes, hoyISO } from "@/lib/fechas";
@@ -20,7 +20,6 @@ import { recordatoriosDelDia } from "@/lib/recordatorios";
 import {
   DIAS_SEMANA,
   ESTADOS_JUGADOR,
-  ESTADO_EMOJI,
   formatRango,
   ordenarHorarios,
   type DiaSemana,
@@ -40,7 +39,7 @@ export default async function DashboardPage({ params }: PageProps<"/[lang]">) {
           <p className="mt-1 text-muted">{dict.dashboard.subtitle}</p>
         </div>
         <Link href={`/${lang}/equipos/nuevo`} className="btn-primary">
-          <PlusIcon />
+          <PlusIcon size={20}  />
           {dict.nav.newTeam}
         </Link>
       </div>
@@ -59,12 +58,12 @@ async function DashboardContent({ lang, dict }: { lang: Locale; dict: Dictionary
     return (
       <div className="card mt-8 flex flex-col items-center px-6 py-16 text-center">
         <span className="grid size-14 place-items-center rounded-2xl bg-accent-soft text-accent">
-          <ShieldIcon width={28} height={28} />
+          <ShieldIcon size={28} />
         </span>
         <h2 className="mt-5 text-lg font-semibold">{dict.dashboard.emptyTitle}</h2>
         <p className="mt-2 max-w-sm text-sm text-muted">{dict.dashboard.emptyText}</p>
         <Link href={`/${lang}/equipos/nuevo`} className="btn-primary mt-6">
-          <PlusIcon />
+          <PlusIcon size={20}  />
           {dict.dashboard.createFirst}
         </Link>
       </div>
@@ -84,10 +83,10 @@ async function DashboardContent({ lang, dict }: { lang: Locale; dict: Dictionary
   return (
     <>
       <section className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <StatCard icon={<ShieldIcon />} label={dict.dashboard.teams} value={equipos.length} />
-        <StatCard icon={<UsersIcon />} label={dict.dashboard.players} value={jugadores} />
-        <StatCard icon={<CalendarIcon />} label={dict.dashboard.sessions} value={sesiones} />
-        <StatCard icon={<ChartIcon />} label={dict.dashboard.attendance} value={asistencia} />
+        <StatCard icon={<ShieldIcon size={20}  />} label={dict.dashboard.teams} value={equipos.length} />
+        <StatCard icon={<UsersIcon size={20}  />} label={dict.dashboard.players} value={jugadores} />
+        <StatCard icon={<CalendarDaysIcon size={20}  />} label={dict.dashboard.sessions} value={sesiones} />
+        <StatCard icon={<ChartColumnIcon size={20}  />} label={dict.dashboard.attendance} value={asistencia} />
       </section>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-3">
@@ -131,7 +130,7 @@ function WeekSchedule({
   return (
     <section className="card p-4 sm:p-5 xl:col-span-2">
       <h2 className="flex items-center gap-2 font-semibold">
-        <CalendarIcon className="text-muted" />
+        <CalendarDaysIcon size={20} className="text-muted" />
         {dict.dashboard.weekly}
       </h2>
       {/* Móvil: lista por días · Escritorio: 7 columnas */}
@@ -178,7 +177,7 @@ function WeekSchedule({
                     key={r.key}
                     className="flex min-w-0 items-start gap-1 rounded-lg bg-sky-500/12 px-2 py-1.5 text-xs font-medium text-sky-700 dark:text-sky-300"
                   >
-                    <BellIcon width={13} height={13} className="mt-px shrink-0" />
+                    <BellIcon size={13} className="mt-px shrink-0" />
                     <span>
                       <span className="tabular-nums">{r.hora}</span> {dict.reminders[r.key]}
                     </span>
@@ -199,7 +198,7 @@ function StatusBreakdown({ estados, dict }: { estados: string[]; dict: Dictionar
   return (
     <section className="card p-4 sm:p-5">
       <h2 className="flex items-center gap-2 font-semibold">
-        <UsersIcon className="text-muted" />
+        <UsersIcon size={20} className="text-muted" />
         {dict.dashboard.statusTitle}
       </h2>
       {total === 0 ? (
@@ -222,12 +221,11 @@ function StatusBreakdown({ estados, dict }: { estados: string[]; dict: Dictionar
           <ul className="mt-5 space-y-2.5">
             {ESTADOS_JUGADOR.map((estado) => {
               const n = estados.filter((e) => e === estado).length;
+              const { Icon, text } = ESTADO_STYLES[estado];
               return (
                 <li key={estado} className="flex items-center gap-3 text-sm">
-                  <span className={`size-2.5 rounded-full ${ESTADO_STYLES[estado].bar}`} />
-                  <span className="flex-1">
-                    {ESTADO_EMOJI[estado]} {dict.status[estado]}
-                  </span>
+                  <Icon size={16} className={`shrink-0 ${text}`} />
+                  <span className="flex-1">{dict.status[estado]}</span>
                   <span className="font-semibold tabular-nums">{n}</span>
                 </li>
               );
@@ -257,7 +255,7 @@ function TeamCard({ equipo, lang, dict }: { equipo: EquipoResumen; lang: Locale;
           <h3 className="truncate font-semibold">{equipo.nombre}</h3>
           {subtitle && <p className="truncate text-sm text-muted">{subtitle}</p>}
         </div>
-        <ChevronRightIcon className="text-muted transition group-hover:translate-x-0.5 group-hover:text-accent" />
+        <ChevronRightIcon size={20} className="text-muted transition group-hover:translate-x-0.5 group-hover:text-accent" />
       </div>
 
       <div className="mt-4 flex flex-wrap gap-1">
@@ -278,18 +276,18 @@ function TeamCard({ equipo, lang, dict }: { equipo: EquipoResumen; lang: Locale;
 
       <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-line pt-4 text-sm text-muted">
         <span className="flex items-center gap-1.5">
-          <UsersIcon width={16} height={16} />
+          <UsersIcon size={16} />
           {format(dict.team.playersCount, { n: equipo.jugadores.length })}
         </span>
         {rangos.length > 0 && (
           <span className="flex items-center gap-1.5 tabular-nums">
-            <ClockIcon width={16} height={16} />
+            <ClockIcon size={16} />
             {rangos.join(" · ")}
           </span>
         )}
         {equipo.lugar && (
           <span className="flex min-w-0 items-center gap-1.5">
-            <PinIcon width={16} height={16} />
+            <MapPinIcon size={16} />
             <span className="truncate">{equipo.lugar}</span>
           </span>
         )}

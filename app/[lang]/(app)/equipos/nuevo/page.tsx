@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeftIcon } from "@/components/icons";
+import { ArrowLeftIcon } from "lucide-react";
 import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { TeamForm } from "../team-form";
@@ -12,7 +12,7 @@ export default async function NewTeamPage({ params }: PageProps<"/[lang]/equipos
   return (
     <div className="mx-auto max-w-2xl">
       <Link href={`/${lang}`} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
-        <ArrowLeftIcon width={16} height={16} />
+        <ArrowLeftIcon size={16} />
         {dict.team.back}
       </Link>
       <h1 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">{dict.team.newTitle}</h1>

@@ -1,11 +1,11 @@
 "use client";
 
 import { useActionState, useRef, useState } from "react";
-import { CloseIcon, CopyIcon, UploadIcon } from "@/components/icons";
+import { CheckCheckIcon, CopyIcon, UploadIcon, XIcon } from "lucide-react";
 import { ESTADO_STYLES } from "@/components/status";
 import { saveAsistencia } from "@/lib/actions";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import { ESTADOS_JUGADOR, ESTADO_EMOJI, type EstadoJugador, type Jugador } from "@/lib/types";
+import { ESTADOS_JUGADOR, type EstadoJugador, type Jugador } from "@/lib/types";
 
 type TrainingDict = Dictionary["training"];
 
@@ -42,20 +42,26 @@ export function AttendanceForm({
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-4 sm:px-5">
         <div className="flex flex-wrap gap-1.5">
-          {resumen.map((r) => (
-            <span
-              key={r.estado}
-              className={`rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums ${ESTADO_STYLES[r.estado].chip}`}
-            >
-              {ESTADO_EMOJI[r.estado]} {r.n}
-            </span>
-          ))}
+          {resumen.map(({ estado, n }) => {
+            const { Icon, chip } = ESTADO_STYLES[estado];
+            return (
+              <span
+                key={estado}
+                title={status[estado]}
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums ${chip}`}
+              >
+                <Icon size={14} />
+                {n}
+              </span>
+            );
+          })}
         </div>
         <button
           type="button"
           onClick={() => setEstados(Object.fromEntries(jugadores.map((j) => [j.id, "etorri_da"])))}
           className="btn-ghost py-1.5 text-xs"
         >
+          <CheckCheckIcon size={16} />
           {dict.allPresent}
         </button>
       </div>
@@ -73,28 +79,31 @@ export function AttendanceForm({
               <legend className="sr-only">
                 {j.nombre} {j.apellido}
               </legend>
-              {ESTADOS_JUGADOR.map((e) => (
-                <label key={e} title={status[e]} className="cursor-pointer">
-                  <input
-                    type="radio"
-                    name={`estado_${j.id}`}
-                    value={e}
-                    checked={estados[j.id] === e}
-                    onChange={() => setEstados((prev) => ({ ...prev, [j.id]: e }))}
-                    className="peer sr-only"
-                  />
-                  <span
-                    className={`grid size-10 place-items-center rounded-xl border text-lg transition peer-focus-visible:ring-4 peer-focus-visible:ring-ring ${
-                      estados[j.id] === e
-                        ? `border-transparent ${ESTADO_STYLES[e].chip} scale-105`
-                        : "border-line opacity-40 grayscale hover:opacity-80 hover:grayscale-0"
-                    }`}
-                  >
-                    {ESTADO_EMOJI[e]}
-                    <span className="sr-only">{status[e]}</span>
-                  </span>
-                </label>
-              ))}
+              {ESTADOS_JUGADOR.map((e) => {
+                const { Icon, chip } = ESTADO_STYLES[e];
+                return (
+                  <label key={e} title={status[e]} className="cursor-pointer">
+                    <input
+                      type="radio"
+                      name={`estado_${j.id}`}
+                      value={e}
+                      checked={estados[j.id] === e}
+                      onChange={() => setEstados((prev) => ({ ...prev, [j.id]: e }))}
+                      className="peer sr-only"
+                    />
+                    <span
+                      className={`grid size-10 place-items-center rounded-xl border transition peer-focus-visible:ring-4 peer-focus-visible:ring-ring ${
+                        estados[j.id] === e
+                          ? `border-transparent ${chip} scale-105`
+                          : "border-line text-muted/60 hover:bg-surface-2 hover:text-fg"
+                      }`}
+                    >
+                      <Icon size={20} />
+                      <span className="sr-only">{status[e]}</span>
+                    </span>
+                  </label>
+                );
+              })}
             </fieldset>
           </li>
         ))}
@@ -134,7 +143,7 @@ export function ExportDialog({ text, dict, closeLabel }: { text: string; dict: T
   return (
     <>
       <button type="button" onClick={() => dialogRef.current?.showModal()} className="btn-ghost">
-        <UploadIcon width={16} height={16} />
+        <UploadIcon size={16} />
         {dict.export}
       </button>
 
@@ -158,7 +167,7 @@ export function ExportDialog({ text, dict, closeLabel }: { text: string; dict: T
               aria-label={closeLabel}
               className="grid size-9 shrink-0 place-items-center rounded-lg text-muted transition hover:bg-surface-2 hover:text-fg"
             >
-              <CloseIcon />
+              <XIcon size={20}  />
             </button>
           </div>
 
@@ -174,7 +183,7 @@ export function ExportDialog({ text, dict, closeLabel }: { text: string; dict: T
 
           <div className="flex justify-end gap-2 border-t border-line p-5">
             <button type="button" onClick={copy} disabled={!text} className="btn-primary">
-              <CopyIcon width={16} height={16} />
+              <CopyIcon size={16} />
               {copied ? dict.copied : dict.copy}
             </button>
           </div>

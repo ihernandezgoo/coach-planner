@@ -2,13 +2,13 @@ import Link from "next/link";
 import { Suspense } from "react";
 import {
   ArrowLeftIcon,
-  CalendarIcon,
-  ClipboardIcon,
-  EditIcon,
-  PinIcon,
-  TrashIcon,
+  CalendarDaysIcon,
+  ClipboardCheckIcon,
+  PencilIcon,
+  MapPinIcon,
+  Trash2Icon,
   UsersIcon,
-} from "@/components/icons";
+} from "lucide-react";
 import { deleteEquipo, deleteJugador } from "@/lib/actions";
 import { getEquipo } from "@/lib/data";
 import { DEFAULT_LOCALE, format, isLocale, type Locale } from "@/lib/i18n/config";
@@ -40,7 +40,7 @@ async function TeamDetail({ params }: { params: Promise<{ lang: string; id: stri
 
   const back = (
     <Link href={`/${lang}`} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
-      <ArrowLeftIcon width={16} height={16} />
+      <ArrowLeftIcon size={16} />
       {dict.team.back}
     </Link>
   );
@@ -73,7 +73,7 @@ async function TeamDetail({ params }: { params: Promise<{ lang: string; id: stri
             <div className="mt-4 flex flex-wrap gap-2">
               {horarios.length === 0 && (
                 <span className="flex items-center gap-2 text-sm text-muted">
-                  <CalendarIcon width={16} height={16} />—
+                  <CalendarDaysIcon size={16} />—
                 </span>
               )}
               {horarios.map((h) => (
@@ -88,7 +88,7 @@ async function TeamDetail({ params }: { params: Promise<{ lang: string; id: stri
             </div>
             {equipo.lugar && (
               <p className="mt-3 flex items-center gap-2 text-sm text-muted">
-                <PinIcon width={16} height={16} />
+                <MapPinIcon size={16} />
                 {equipo.lugar}
               </p>
             )}
@@ -96,7 +96,7 @@ async function TeamDetail({ params }: { params: Promise<{ lang: string; id: stri
 
           <div className="flex gap-2">
             <Link href={`/${lang}/equipos/${equipo.id}/editar`} className="btn-ghost">
-              <EditIcon width={16} height={16} />
+              <PencilIcon size={16} />
               {dict.team.edit}
             </Link>
             <form action={deleteEquipo}>
@@ -107,7 +107,7 @@ async function TeamDetail({ params }: { params: Promise<{ lang: string; id: stri
                 label={dict.team.deleteTeam}
                 className="btn-ghost px-3 text-red-600 dark:text-red-400"
               >
-                <TrashIcon width={16} height={16} />
+                <Trash2Icon size={16} />
               </ConfirmDeleteButton>
             </form>
           </div>
@@ -118,7 +118,7 @@ async function TeamDetail({ params }: { params: Promise<{ lang: string; id: stri
         <section className="card p-4 sm:p-5 lg:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="flex items-center gap-2 font-semibold">
-              <UsersIcon className="text-muted" />
+              <UsersIcon size={20} className="text-muted" />
               {dict.team.players}
               <span className="ml-1 rounded-full bg-surface-2 px-2 py-0.5 text-xs text-muted">
                 {format(dict.team.playersCount, { n: equipo.jugadores.length })}
@@ -126,7 +126,7 @@ async function TeamDetail({ params }: { params: Promise<{ lang: string; id: stri
             </h2>
             <div className="flex flex-wrap items-center gap-2">
               <Link href={`/${lang}/equipos/${equipo.id}/entrenamientos`} className="btn-primary py-2">
-                <ClipboardIcon width={16} height={16} />
+                <ClipboardCheckIcon size={16} />
                 {dict.training.review}
               </Link>
               <ImportPlayersDialog lang={lang} equipoId={equipo.id} dict={dict.team} />
@@ -156,7 +156,7 @@ async function TeamDetail({ params }: { params: Promise<{ lang: string; id: stri
                       title={dict.team.removePlayer}
                       className="grid size-9 place-items-center rounded-lg text-muted transition hover:bg-red-500/10 hover:text-red-600"
                     >
-                      <TrashIcon width={16} height={16} />
+                      <Trash2Icon size={16} />
                     </button>
                   </form>
                 </li>

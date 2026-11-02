@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect } from "react";
-import { MoonIcon, SunIcon } from "./icons";
+import { MoonIcon, SunIcon } from "lucide-react";
 
 function currentTheme() {
   return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -34,8 +34,8 @@ export function ThemeToggle({ label }: { label: string }) {
       title={label}
       className="grid size-10 place-items-center rounded-xl border border-line bg-surface text-muted transition hover:bg-surface-2 hover:text-fg focus-visible:ring-4 focus-visible:ring-ring focus-visible:outline-none"
     >
-      <SunIcon className="hidden dark:block" />
-      <MoonIcon className="block dark:hidden" />
+      <SunIcon size={20} className="hidden dark:block" />
+      <MoonIcon size={20} className="block dark:hidden" />
     </button>
   );
 }
