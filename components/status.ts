@@ -3,7 +3,7 @@ import {
   BookOpenIcon,
   CircleCheckIcon,
   CircleXIcon,
-  StethoscopeIcon,
+  EllipsisIcon,
   ThermometerIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -35,8 +35,8 @@ export const ESTADO_STYLES: Record<EstadoJugador, { Icon: LucideIcon; bar: strin
     chip: "bg-orange-500/15 text-orange-800 dark:text-orange-300",
     text: "text-orange-600 dark:text-orange-400",
   },
-  medikua: {
-    Icon: StethoscopeIcon,
+  besteak: {
+    Icon: EllipsisIcon,
     bar: "bg-violet-500",
     chip: "bg-violet-500/12 text-violet-700 dark:text-violet-300",
     text: "text-violet-600 dark:text-violet-400",

@@ -5,7 +5,7 @@ import { CheckCheckIcon, CopyIcon, UploadIcon, XIcon } from "lucide-react";
 import { ESTADO_STYLES } from "@/components/status";
 import { saveAsistencia } from "@/lib/actions";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import { ESTADOS_JUGADOR, type EstadoJugador, type Jugador } from "@/lib/types";
+import { ESTADO_EMOJI, ESTADOS_JUGADOR, type EstadoJugador, type Jugador } from "@/lib/types";
 
 type TrainingDict = Dictionary["training"];
 
@@ -43,14 +43,16 @@ export function AttendanceForm({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-4 sm:px-5">
         <div className="flex flex-wrap gap-1.5">
           {resumen.map(({ estado, n }) => {
-            const { Icon, chip } = ESTADO_STYLES[estado];
+            const { chip } = ESTADO_STYLES[estado];
             return (
               <span
                 key={estado}
                 title={status[estado]}
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums ${chip}`}
               >
-                <Icon size={14} />
+                <span aria-hidden="true" className="text-sm leading-none">
+                  {ESTADO_EMOJI[estado]}
+                </span>
                 {n}
               </span>
             );
@@ -80,7 +82,7 @@ export function AttendanceForm({
                 {j.nombre} {j.apellido}
               </legend>
               {ESTADOS_JUGADOR.map((e) => {
-                const { Icon, chip } = ESTADO_STYLES[e];
+                const { chip } = ESTADO_STYLES[e];
                 return (
                   <label key={e} title={status[e]} className="cursor-pointer">
                     <input
@@ -98,7 +100,9 @@ export function AttendanceForm({
                           : "border-line text-muted/60 hover:bg-surface-2 hover:text-fg"
                       }`}
                     >
-                      <Icon size={20} />
+                      <span aria-hidden="true" className="text-xl leading-none">
+                        {ESTADO_EMOJI[e]}
+                      </span>
                       <span className="sr-only">{status[e]}</span>
                     </span>
                   </label>

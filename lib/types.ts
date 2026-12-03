@@ -10,22 +10,22 @@ export const DIAS_SEMANA = [
 export type DiaSemana = (typeof DIAS_SEMANA)[number];
 
 export const ESTADOS_JUGADOR = [
-  "etorri_da",
   "falta",
+  "etorri_da",
   "lesioa",
   "gaixo",
-  "medikua",
   "ikasten",
+  "besteak",
 ] as const;
 export type EstadoJugador = (typeof ESTADOS_JUGADOR)[number];
 
 export const ESTADO_EMOJI: Record<EstadoJugador, string> = {
-  etorri_da: "✅",
   falta: "❌",
-  lesioa: "🤕",
+  etorri_da: "✅",
+  lesioa: "🩼",
   gaixo: "🤒",
-  medikua: "🏥",
   ikasten: "📚",
+  besteak: "🏀",
 };
 
 export type Horario = {

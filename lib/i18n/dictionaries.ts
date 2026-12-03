@@ -146,11 +146,11 @@ const es = {
   } satisfies Record<DiaSemana, { short: string; long: string }>,
   status: {
     etorri_da: "Ha venido",
-    falta: "Falta",
-    lesioa: "Lesionado",
-    gaixo: "Enfermo",
-    medikua: "Médico",
-    ikasten: "Estudiando",
+    falta: "Falta no justificada (no avisó)",
+    lesioa: "Falta justificada: lesión",
+    gaixo: "Falta justificada: enfermedad",
+    ikasten: "Falta justificada: estudios",
+    besteak: "Otros (p. ej., viaje; avisó)",
   } satisfies Record<EstadoJugador, string>,
 };
 
@@ -300,11 +300,11 @@ const eu: Dictionary = {
   },
   status: {
     etorri_da: "Etorri da",
-    falta: "Falta",
-    lesioa: "Lesioa",
-    gaixo: "Gaixo",
-    medikua: "Medikua",
-    ikasten: "Ikasten",
+    falta: "Justifikatu gabeko falta (ez du abisatu)",
+    lesioa: "Lesioagatik justifikatutako falta (abisatu du)",
+    gaixo: "Gaixotasunagatik justifikatutako falta (abisatu du)",
+    ikasten: "Ikasteagatik justifikatutako falta (abisatu du)",
+    besteak: "Beste batzuk (adib. bidaia; abisatu du)",
   },
 };
 
