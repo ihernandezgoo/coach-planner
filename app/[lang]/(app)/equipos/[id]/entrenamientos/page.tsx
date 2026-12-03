@@ -85,7 +85,7 @@ async function Trainings({
   }
 
   const titulo = `${dict.months[month - 1]} ${year}`;
-  const textoExport = exportarAsistencia(equipo.jugadores, asistencias, `${equipo.nombre} · ${titulo}`);
+  const textoExport = exportarAsistencia(equipo.jugadores, asistencias, dict.months[month - 1]);
   const huecos = DIAS_SEMANA.indexOf(diaSemana(dias[0]));
 
   // Agenda: sesiones y avisos del mes, en orden
